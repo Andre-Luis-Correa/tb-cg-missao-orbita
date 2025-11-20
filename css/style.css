@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: black;
+    font-family: 'Share Tech Mono', monospace;
+    user-select: none;
+}
+
+.ui-layer {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    z-index: 100; color: white;
+    transition: opacity 1s ease;
+}
+.hidden { opacity: 0; pointer-events: none; }
+
+.ui-layer h1 { color: #00ffff; font-size: 4em; text-shadow: 0 0 15px #00ffff; }
+.ui-layer button {
+    padding: 15px 30px; font-size: 1.5em; border: 2px solid #00ffff;
+    background: transparent; color: #00ffff; cursor: pointer;
+    font-family: 'Share Tech Mono', monospace; margin-top: 20px;
+}
+.ui-layer button:hover { background: #00ffff; color: black; }
+
+#mission-timer {
+    position: absolute; top: 20px; right: 20px;
+    font-size: 1.5em; color: #ffcc00; z-index: 10;
+}
+
+.dialogue-box {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    width: 80%; max-width: 800px; height: 120px;
+    display: flex; align-items: center;
+    background: rgba(0, 15, 30, 0.9);
+    border: 2px solid #555; border-radius: 10px;
+    z-index: 10; transition: all 0.3s ease;
+}
+
+.avatar-frame {
+    width: 100px; height: 100px; margin: 10px;
+    border: 2px solid white; flex-shrink: 0; overflow: hidden;
+    background: #000;
+}
+.avatar-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+.text-content { padding: 10px 20px; color: white; flex-grow: 1; }
+#char-name { margin: 0 0 5px 0; font-size: 1.2em; color: #fff; }
+#char-text { margin: 0; font-size: 1.1em; line-height: 1.4; }
+
+.theme-command { border-color: #00ff00; box-shadow: 0 0 15px rgba(0, 255, 0, 0.2); }
+.theme-command .avatar-frame { border-color: #00ff00; }
+.theme-command #char-name { color: #00ff00; }
+
+.theme-astronaut { border-color: #00ffff; box-shadow: 0 0 15px rgba(0, 255, 255, 0.2); }
+.theme-astronaut .avatar-frame { border-color: #00ffff; }
+.theme-astronaut #char-name { color: #00ffff; }
+
+.theme-alert { border-color: #ff0000; box-shadow: 0 0 20px rgba(255, 0, 0, 0.4); }
+.theme-alert .avatar-frame { border-color: #ff0000; }
+.theme-alert #char-name { color: #ff0000; }

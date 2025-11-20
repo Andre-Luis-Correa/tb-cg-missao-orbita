@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Missão CG - Órbita 2100</title>
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.5.4/dist/aframe-extras.min.js"></script>
+  
+  <script src="https://unpkg.com/aframe-environment-component@1.3.3/dist/aframe-environment-component.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+  <div id="start-screen" class="ui-layer">
+    <h1>ÓRBITA 2100</h1>
+    <p>Uma narrativa visual espacial.</p>
+    <button id="start-btn">INICIAR SEQUÊNCIA</button>
+  </div>
+
+  <div id="end-screen" class="ui-layer hidden">
+    <h1>MISSÃO CUMPRIDA</h1>
+    <button onclick="location.reload()">REINICIAR</button>
+  </div>
+
+  <div id="game-ui" class="hidden">
+    <div id="mission-timer">T+ 00:00</div>
+    <div id="dialogue-container" class="dialogue-box">
+      <div class="avatar-frame">
+        <img id="char-avatar" src="" alt="Avatar">
+      </div>
+      <div class="text-content">
+        <h3 id="char-name">SYSTEM</h3>
+        <p id="char-text">Carregando...</p>
+      </div>
+    </div>
+  </div>
+
+  <a-scene vr-mode-ui="enabled: false">
+    
+    <a-assets>
+      <img id="earth-map" src="https://cdn.glitch.global/8371f8f9-4b9b-4663-8d2b-5348d030e87b/earth-map-4k.jpg?v=1699900000000" crossorigin="anonymous">
+      <img id="earth-normal" src="https://cdn.glitch.global/8371f8f9-4b9b-4663-8d2b-5348d030e87b/earth-normal-4k.jpg?v=1699900000000" crossorigin="anonymous">
+      <img id="earth-clouds" src="https://cdn.glitch.global/8371f8f9-4b9b-4663-8d2b-5348d030e87b/earth-clouds-4k.png?v=1699900000000" crossorigin="anonymous">
+      
+      <a-asset-item id="anim-astro-model" src="./models/astronaut.glb"></a-asset-item>
+      <a-asset-item id="station-model" src="./models/starship.glb"></a-asset-item>
+      <a-asset-item id="earth-model" src="./models/earth.glb"></a-asset-item>
+      <a-asset-item id="sat-model" src="./models/satellite.glb"></a-asset-item>
+    </a-assets>
+
+    <a-entity id="director" story-manager></a-entity>
+
+    <a-entity light="type: ambient; intensity: 0.4; color: #bbb"></a-entity>
+    
+    <a-entity light="type: directional; intensity: 0.8; castShadow: true; color: #fff" position="10 10 5"></a-entity>
+    
+    <a-entity light="type: directional; intensity: 0.6; color: #4455ff" position="-5 -5 0"></a-entity>
+
+    <a-entity environment="preset: starry; grid: none; ground: none;"></a-entity>
+
+    <a-entity id="earth-group" position="0 -12 -25">
+      <a-entity id="earth" 
+        gltf-model="#earth-model"
+        scale="0.3 0.3 0.3"
+        rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 120000; easing: linear; enabled: false">
+      </a-entity>
+      <a-sphere radius="12.5" 
+        material="color: #4488ff; shader: standard; transparent: true; opacity: 0.2; side: back; blending: additive"
+        position="0 0 0">
+      </a-sphere>
+    </a-entity>
+
+    <a-entity id="travel-group"
+      animation="property: rotation; to: 0 360 0; dur: 60000; easing: linear; loop: false; enabled: false">
+
+      <a-entity id="main-cam" camera position="0 2 15"
+        animation__in="property: position; to: 0 1.3 11.5; dur: 3000; easing: easeInOutQuad; startEvents: zoom-in"
+        animation__out="property: position; to: 0 2 15; dur: 3000; easing: easeInOutQuad; startEvents: zoom-out">
+      </a-entity>
+
+      <a-entity id="space-station" position="-8 4 -5" rotation="0 180 0"
+        gltf-model="#station-model"
+        scale="0.5 0.5 0.5"
+        animation="property: rotation; to: 15 50 25; dir: alternate; dur: 20000; loop: true; easing: easeInOutSine">
+      </a-entity>
+
+      <a-entity id="astronaut" position="0 0 0"
+            animation__enter="property: position; to: 0 0 10; dur: 8000; easing: easeOutSine; startEvents: start-mission"
+            animation__float="property: position; dir: alternate; to: 0 0.3 10; dur: 3000; loop: true; easing: easeInOutSine; startEvents: animationcomplete__enter"
+            
+            gltf-model="#anim-astro-model"
+            
+            animation-mixer="clip: *; loop: repeat; timeScale: 1"
+            
+            scale="1 1 1" 
+            rotation="0 0 0">
+       </a-entity>
+
+      <a-entity id="satellite" position="20 5 -5" class="clickable" satellite-handler
+        scale="0.5 0.5 0.5"
+        gltf-model="#sat-model"
+        animation__fly="property: position; to: 4 1 8; dur: 12000; delay: 10000; easing: easeOutQuad; startEvents: start-mission">
+        
+        <a-light id="sat-light" type="point" color="red" intensity="2" distance="3" position="0 1 0"
+                 animation="property: intensity; from: 2; to: 0; dur: 500; dir: alternate; loop: true">
+        </a-light>
+        
+        <a-entity animation="property: rotation; to: 360 360 360; dur: 5000; loop: true; easing: linear"></a-entity>
+      </a-entity>
+
+    </a-entity>
+
+    <a-entity cursor="rayOrigin: mouse" raycaster="objects: .clickable"></a-entity>
+  </a-scene>
+</body>
+</html>
